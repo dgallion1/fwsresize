@@ -231,12 +231,12 @@ mom/
 Deployed to [fwsresize.app](https://fwsresize.app) via Docker + nginx, fronted by Cloudflare.
 
 ```bash
-make docker-deploy     # rsync to DEPLOY_HOST (default: spark) and rebuild the container
+make docker-deploy     # rsync to DEPLOY_HOST (default: ssdnodes) and rebuild the container
 ```
 
 The Makefile computes `VERSION := $(git-sha)-$(timestamp)` locally and passes it as a Docker build-arg. The Dockerfile `sed`s it into `index.html` so every deploy ships a fresh `<script src="app.js?v={VERSION}">`. Combined with the `default.conf` cache policy (no-cache on HTML, `immutable` long cache on JS), a deploy is live immediately in all browsers without manual cache-clearing: the browser revalidates the HTML on next load, sees the new versioned JS URL, and fetches the new JS.
 
-Overrides: `DEPLOY_HOST`, `DEPLOY_PORT`, and `SSH` are all Makefile variables. Default is `spark` over `tailscale ssh` on port `3002`.
+Overrides: `DEPLOY_HOST`, `DEPLOY_PORT`, and `SSH` are all Makefile variables. Default is `ssdnodes` (bc1, SSD Nodes) over `ssh` on `127.0.0.1:3002`; Caddy on bc1 proxies fwsresize.app to it.
 
 #### Cloudflare Web Analytics
 

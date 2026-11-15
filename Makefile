@@ -1,8 +1,8 @@
 .PHONY: build test run clean docker-deploy
 
-DEPLOY_HOST ?= spark
-DEPLOY_PORT ?= 3002
-SSH ?= tailscale ssh
+DEPLOY_HOST ?= ssdnodes
+DEPLOY_PORT ?= 127.0.0.1:3002
+SSH ?= ssh
 # Plausible analytics domain baked in at build time; set empty (PLAUSIBLE_DOMAIN=)
 # to deploy without any analytics beacon.
 PLAUSIBLE_DOMAIN ?= fwsresize.app
